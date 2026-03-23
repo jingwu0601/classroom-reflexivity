@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Classroom Management Self-Discovery — QED52K</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=DM+Mono:wght@400;500&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FAF8F5;--surface:#FFFFFF;--text:#1A1A1A;--muted:#6B6B6B;--border:#E0DCD7;--track:#EDEBE7;--accent:#2D6A4F;--accent-light:rgba(45,106,79,0.08)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;min-height:100vh}
+input[type="range"]{-webkit-appearance:none;appearance:none;width:100%;height:36px;background:transparent;cursor:pointer;position:absolute;left:0;right:0;z-index:2}
+input[type="range"]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:var(--accent);border:3px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.18);cursor:pointer;margin-top:-8px}
+input[type="range"]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--accent);border:3px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.18);cursor:pointer}
+input[type="range"]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:transparent}
+input[type="range"]::-moz-range-track{height:6px;border-radius:3px;background:transparent}
+.fade-in{animation:fadeSlide .35s ease both}
+@keyframes fadeSlide{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.wrap{max-width:960px;margin:0 auto;padding:0 24px}
+.tab-btn{padding:10px 16px;border:1px solid var(--border);border-radius:10px;background:var(--surface);cursor:pointer;transition:all .2s;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:500;color:var(--muted);display:flex;align-items:center;gap:8px;white-space:nowrap;outline:none}
+.tab-btn:hover{border-color:var(--accent);color:var(--text)}
+.tab-btn.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.view-toggle{display:inline-flex;background:var(--track);border-radius:10px;padding:3px;gap:2px}
+.view-toggle button{padding:8px 20px;border:none;border-radius:8px;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:600;background:transparent;color:var(--muted);transition:all .2s;outline:none}
+.view-toggle button.active{background:var(--surface);color:var(--text);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.q-card{padding:20px 24px;border-radius:12px;background:var(--surface);border:1px solid var(--border);transition:border-color .2s}
+.q-card:hover{border-color:rgba(45,106,79,.3)}
+.download-btn{padding:14px 32px;border:none;border-radius:12px;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:600;background:var(--text);color:var(--bg);transition:all .2s;display:inline-flex;align-items:center;gap:8px;outline:none}
+.download-btn:hover{transform:translateY(-1px);box-shadow:0 4px 12px rgba(0,0,0,.15)}
+.download-btn:disabled{opacity:.4;cursor:not-allowed;transform:none;box-shadow:none}
+.slider-wrap{position:relative;height:36px;display:flex;align-items:center}
+.slider-track{position:absolute;left:0;right:0;height:6px;border-radius:3px;background:var(--track)}
+.slider-fill{position:absolute;left:0;height:6px;border-radius:3px;background:var(--accent);transition:width .2s}
+.slider-anchors{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-top:2px;font-family:'DM Sans',sans-serif}
+.tabs-row{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;margin-bottom:28px}
+.tabs-row::-webkit-scrollbar{height:4px}
+.tabs-row::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px}
+.profile-card{padding:28px;border-radius:16px;background:var(--surface);border:1px solid var(--border)}
+.bar-row{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.bar-label{width:100px;font-size:11px;font-weight:600;text-align:right;flex-shrink:0;font-family:'DM Sans',sans-serif}
+.bar-track{flex:1;height:10px;border-radius:5px;background:var(--track);overflow:hidden}
+.bar-fill{height:100%;border-radius:5px;transition:width .5s ease}
+.bar-val{width:32px;font-size:12px;font-weight:700;font-family:'DM Mono',monospace}
+.name-input{padding:10px 16px;border-radius:10px;border:1px solid var(--border);font-family:'DM Sans',sans-serif;font-size:14px;background:var(--surface);color:var(--text);width:220px;outline:none}
+.name-input:focus{border-color:var(--accent)}
+.badge{font-size:10px;font-weight:700;padding:2px 6px;border-radius:6px;display:inline-block;margin-left:4px}
+.trait-tag{padding:5px 12px;border-radius:20px;font-size:11px;font-weight:600;border:1px solid;display:inline-block}
+.progress-bar{height:4px;border-radius:2px;background:var(--track);margin-bottom:24px}
+.progress-fill{height:100%;border-radius:2px;background:var(--accent);transition:width .4s ease}
+@media(max-width:640px){.bar-label{width:70px;font-size:10px}.name-input{width:160px}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+// ═══════════════ DATA ═══════════════
+const DIMS=[
+{id:"professional-image",label:"Professional Image",icon:"◈",color:"#2D6A4F",
+tagline:"Who am I becoming as a teacher?",
+desc:"Professionalism in teaching means displaying the fairest, most considerate, and most ethical conduct in fulfilling your role (Charles, 2014). As a teacher in Singapore, you are expected to Lead, Care, and Inspire. This dimension explores your emerging teacher identity and how your values, beliefs, and self-awareness shape the professional you are becoming.",
+qs:[
+{id:"pi1",text:"I can describe what a professional teacher looks like — in appearance, conduct, and character — and I hold myself to that standard.",a:["Strongly Disagree","Strongly Agree"]},
+{id:"pi2",text:"I am developing a clear teaching philosophy that I can articulate to colleagues, students, and parents.",a:["Strongly Disagree","Strongly Agree"]},
+{id:"pi3",text:"I understand my professional obligations as a teacher (e.g., punctuality, preparedness, ethical behaviour, being a role model) and take them seriously.",a:["Strongly Disagree","Strongly Agree"]},
+{id:"pi4",text:"I reflect on how my personal values and cultural background influence the way I approach teaching and classroom management.",a:["Strongly Disagree","Strongly Agree"]},
+{id:"pi5",text:"I see the connection between teacher professionalism and my ability to deliver Character and Citizenship Education (CCE) effectively.",a:["Strongly Disagree","Strongly Agree"]}],
+ref:"Think about the statement: 'Every teacher is a CCE teacher.' What does that mean for the kind of professional identity you want to build? What qualities must you embody — not just teach — for your students to learn values through you?"},
+
+{id:"authority-base",label:"Authority Base",icon:"◊",color:"#7B2D8E",
+tagline:"Where does my authority come from?",
+desc:"Levin and Nolan (2014) describe four bases of teacher authority: Referent (built on rapport), Expert (built on content mastery), Legitimate (built on the teacher's role), and Reward/Coercive (built on consequences). Referent and Expert authority foster student self-control, while Legitimate and Reward/Coercive rely on teacher-managed control. No single base works for all students or situations — effective teachers use a combination wisely.",
+qs:[
+{id:"ab1",text:"I understand the four authority bases (Referent, Expert, Legitimate, Reward/Coercive) and can identify which ones I naturally gravitate toward.",a:["Strongly Disagree","Strongly Agree"]},
+{id:"ab2",text:"I believe that building strong rapport with students (Referent authority) is the most sustainable foundation for managing behaviour.",a:["Strongly Disagree","Strongly Agree"]},
+{id:"ab3",text:"I recognise that demonstrating content and pedagogical expertise (Expert authority) earns students' respect and cooperation.",a:["Strongly Disagree","Strongly Agree"]},
+{id:"ab4",text:"I am aware that relying too heavily on Legitimate or Coercive authority may control behaviour in the short term but may not develop students' self-discipline.",a:["Strongly Disagree","Strongly Agree"]},
+{id:"ab5",text:"I can reflect on how my authority base may need to shift depending on the classroom context, student needs, and evolving teacher-student relationships.",a:["Strongly Disagree","Strongly Agree"]}],
+ref:"Compare the teachers from 'Freedom Writers' (Gruwell) and 'Remember the Titans' (Boone). What authority bases did they rely on? Why did students respond differently? Which approach resonates more with the teacher you want to become, and why?"},
+
+{id:"proactive-strategies",label:"Proactive Strategies",icon:"△",color:"#C25700",
+tagline:"How do I prevent problems before they arise?",
+desc:"Proactive classroom management involves setting up rules, routines, physical environments, and rapport before disruption occurs. Rules are general expectations with consequences; routines are procedures that become automatic through practice (class-running, lesson-running, interaction routines). The physical learning environment — including seating arrangements, security, symbolic identification, task instrumentality, and growth opportunities — directly shapes student behaviour.",
+qs:[
+{id:"ps1",text:"I can distinguish between classroom rules (general behavioural expectations with consequences) and routines (procedures for specific activities that become automatic through practice).",a:["Strongly Disagree","Strongly Agree"]},
+{id:"ps2",text:"I know how to design a set of 4–5 classroom rules that are reasonable, positively worded, clear, enforceable, and consistent with school policy.",a:["Strongly Disagree","Strongly Agree"]},
+{id:"ps3",text:"I understand the three categories of classroom routines — class-running, lesson-running, and interaction routines — and can plan specific procedures for each.",a:["Strongly Disagree","Strongly Agree"]},
+{id:"ps4",text:"I can design a conducive physical learning environment considering security, social contact (seating arrangements), symbolic identification, pleasure, task instrumentality, and growth.",a:["Strongly Disagree","Strongly Agree"]},
+{id:"ps5",text:"I recognise that proactive strategies — including teaching rules explicitly, rehearsing routines, and building rapport early — reduce misbehaviour more effectively than reactive responses.",a:["Strongly Disagree","Strongly Agree"]}],
+ref:"Imagine it is your very first lesson with a new Secondary class. How will you introduce your rules — will you involve students in co-creating them? What routines will you teach and rehearse in that first week? How will you balance establishing structure with building rapport so students feel both safe and connected?"},
+
+{id:"teacher-relationship",label:"Teacher-Student Relationship",icon:"○",color:"#1A5276",
+tagline:"How do I build trust and connection?",
+desc:"Research consistently shows that emotional bonds with teachers serve as a foundation for students' intellectual and social development. Ron Morrish wrote: 'Rapport is the magical ingredient that changes a student's reluctance to be controlled into a willingness to be guided.' Building rapport involves six key teacher traits: acknowledging students, valuing them, respecting them, being fair, being real (sharing your authentic self), and being open to humour.",
+qs:[
+{id:"tr1",text:"I understand that rapport impacts classroom climate, instructional effectiveness, and student achievement — and I am committed to actively building it.",a:["Strongly Disagree","Strongly Agree"]},
+{id:"tr2",text:"I can translate the six rapport-building traits (acknowledge, value, respect, be fair, be real, be open) into concrete daily actions — like greeting students by name and learning about their lives.",a:["Strongly Disagree","Strongly Agree"]},
+{id:"tr3",text:"I know how to re-establish a positive relationship with a student after addressing misbehaviour — conveying that the behaviour was unacceptable but the student remains valued.",a:["Strongly Disagree","Strongly Agree"]},
+{id:"tr4",text:"I am aware that students who feel respected and known are more willing to accept rules, routines, and consequences — so relationship-building supports classroom structure.",a:["Strongly Disagree","Strongly Agree"]},
+{id:"tr5",text:"I feel prepared to communicate with parents and caregivers as partners, and I understand the importance of school-home collaboration in supporting students' development.",a:["Strongly Disagree","Strongly Agree"]}],
+ref:"Reflect on the 'I Not Stupid 2' clip or a similar experience: What does it look like when a teacher genuinely shows care versus when care is absent? In what specific ways will you make students feel 'seen' — especially those who sit at the back, stay quiet, or seem disengaged?"},
+
+{id:"diverse-students",label:"Knowledge of Diverse Students",icon:"✦",color:"#8B0A1A",
+tagline:"How well do I understand my learners?",
+desc:"Every classroom includes students with diverse needs shaped by gender, socioeconomic status, ethnicity, learning differences (ADHD, dyslexia, autism, giftedness), and social-emotional challenges (anxiety, depression, attention-seeking, defiant behaviour). Singapore's Full Subject-Based Banding (Full SBB) means mixed form classes with students at different subject levels (G1, G2, G3). Understanding diversity is about being aware, empathetic, and equipped with strategies to respond.",
+qs:[
+{id:"ds1",text:"I am aware of the range of diversity issues I may encounter — including ADHD, autism, dyslexia, giftedness, depression, anxiety, eating disorders, and hostile/defiant behaviour — and I know where to seek support.",a:["Strongly Disagree","Strongly Agree"]},
+{id:"ds2",text:"I recognise how gender bias, socioeconomic factors, and ethnic diversity can affect student behaviour, engagement, and my own expectations as a teacher.",a:["Strongly Disagree","Strongly Agree"]},
+{id:"ds3",text:"I understand the implications of Full SBB (mixed form classes with G1/G2/G3 students) and can anticipate the classroom management challenges and opportunities it creates.",a:["Strongly Disagree","Strongly Agree"]},
+{id:"ds4",text:"I know that certain student behaviours (e.g., sleeping in class, aggression) may have underlying causes such as poverty, family issues, or special needs — and I will investigate before dispensing consequences.",a:["Strongly Disagree","Strongly Agree"]},
+{id:"ds5",text:"I am committed to differentiating my approach — varying content, process, or product — so that every learner, regardless of ability or background, can experience success and belonging.",a:["Strongly Disagree","Strongly Agree"]}],
+ref:"Consider this scenario: A student in your mixed-form class consistently refuses to participate, puts their head on the desk, and has been seen posting social media photos during HBL days. Before labelling them as 'lazy' or 'defiant,' what might you need to understand about their background, needs, or circumstances? What would your first three steps be?"},
+
+{id:"intervention-skills",label:"Intervention Skills",icon:"⬡",color:"#4A4A4A",
+tagline:"How do I respond when things go wrong?",
+desc:"The Hierarchy of Management Intervention (Levin & Nolan, 2014) provides a structured approach: Level 1 — Nonverbal interventions (planned ignoring, signal interference, proximity control, touch control) give students the chance to self-correct. Level 2 — Verbal interventions (hints, adjacent reinforcement, I-messages, Glasser's Triplets, explicit redirection). Level 3 — Logical consequences give students a choice: comply or face a consequence logically related to the misbehaviour. Throughout, the goal is to preserve student dignity and re-establish a positive climate.",
+qs:[
+{id:"is1",text:"I understand the Hierarchy of Management Intervention and can apply nonverbal strategies (planned ignoring, signal interference, proximity control, touch control) before escalating to verbal ones.",a:["Strongly Disagree","Strongly Agree"]},
+{id:"is2",text:"I can use a range of verbal interventions — including adjacent peer reinforcement, I-messages, positive phrasing, rule reminders, and Glasser's Triplets — selecting the appropriate level for the situation.",a:["Strongly Disagree","Strongly Agree"]},
+{id:"is3",text:"I understand the difference between natural consequences, logical consequences, and contrived punishment — and I know that logical consequences should be related to the misbehaviour, agreed upon, and delivered calmly.",a:["Strongly Disagree","Strongly Agree"]},
+{id:"is4",text:"I am committed to addressing misbehaviour privately, avoiding power struggles, and always preserving the student's dignity — even when I need to be firm and assertive.",a:["Strongly Disagree","Strongly Agree"]},
+{id:"is5",text:"I know that after any intervention, my priority is to re-establish a positive relationship and classroom climate — conveying that while the behaviour was unacceptable, the student is still valued.",a:["Strongly Disagree","Strongly Agree"]}],
+ref:"Picture this: A student repeatedly calls out answers without raising their hand. You've tried signal interference and proximity — it hasn't worked. Walk through how you would escalate: What verbal intervention would you try first? If that fails, how would you frame a logical consequence using 'You have a choice'? How would you avoid a power struggle and restore the relationship afterward?"}
+];
+
+const ARCH=[
+{id:"nurturer",name:"The Nurturer",desc:"You lead with heart. Relationships and empathy anchor your classroom — students feel safe, seen, and willing to be guided.",cond:s=>s['teacher-relationship']>=4&&s['diverse-students']>=3.5,traits:["Empathetic","Rapport-Builder","Inclusive","Student-Centred"],pal:["#2D6A4F","#1A5276","#8B0A1A"]},
+{id:"architect",name:"The Architect",desc:"You believe in design. Clear rules, rehearsed routines, and a well-planned environment are your superpower.",cond:s=>s['proactive-strategies']>=4&&s['authority-base']>=3.5,traits:["Organised","Strategic","Proactive","Methodical"],pal:["#C25700","#7B2D8E","#2D6A4F"]},
+{id:"diplomat",name:"The Diplomat",desc:"You navigate complexity with grace. Your strength lies in calm, fair intervention and adaptive authority.",cond:s=>s['intervention-skills']>=4&&s['authority-base']>=3.5,traits:["Calm","Fair","Assertive","Adaptive"],pal:["#4A4A4A","#7B2D8E","#1A5276"]},
+{id:"visionary",name:"The Visionary",desc:"You are driven by purpose. Your professional identity and commitment to equity anchor everything you do.",cond:s=>s['professional-image']>=4&&s['diverse-students']>=3.5,traits:["Purpose-Driven","Reflective","Equity-Minded","Aspirational"],pal:["#2D6A4F","#8B0A1A","#C25700"]},
+{id:"guardian",name:"The Guardian",desc:"You protect the learning space. Proactive planning and skilled intervention keep every student safe and learning.",cond:s=>s['intervention-skills']>=3.5&&s['proactive-strategies']>=3.5,traits:["Protective","Prepared","Responsive","Resilient"],pal:["#4A4A4A","#C25700","#1A5276"]},
+{id:"explorer",name:"The Explorer",desc:"You are on a journey of discovery. Every dimension is an open frontier — and your curiosity is your greatest asset.",cond:()=>true,traits:["Curious","Open-Minded","Growing","Reflective"],pal:["#2D6A4F","#7B2D8E","#C25700"]}
+];
+function getArch(s){for(const a of ARCH)if(a.cond(s))return a;return ARCH[ARCH.length-1]}
+
+// ═══════════════ STATE ═══════════════
+let S={tab:"professional-image",ans:{},view:"reflect",name:""};
+function up(p){Object.assign(S,typeof p==='function'?p(S):p);render()}
+function setAns(q,v){S.ans[q]=v;render()}
+function dimScore(id){const d=DIMS.find(x=>x.id===id);if(!d)return 0;const v=d.qs.map(q=>S.ans[q.id]).filter(x=>x!==undefined);return v.length?v.reduce((a,b)=>a+b,0)/v.length:0}
+function scores(){const s={};DIMS.forEach(d=>{s[d.id]=dimScore(d.id)});return s}
+function lvl(s){return s>=4?"Strong":s>=2.5?"Developing":"Emerging"}
+function esc(s){const d=document.createElement('div');d.textContent=s;return d.innerHTML}
+
+// ═══════════════ PORTRAIT SVG ═══════════════
+function portrait(sc,ar){
+  const sz=280,cx=sz/2,cy=sz/2;
+  const pi=sc['professional-image']||0,ab=sc['authority-base']||0,ps=sc['proactive-strategies']||0;
+  const tr=sc['teacher-relationship']||0,ds=sc['diverse-students']||0,is_=sc['intervention-skills']||0;
+  const wH=140+(tr/5)*40,p=ar.pal;
+  let o=`<svg viewBox="0 0 ${sz} ${sz}" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:${sz}px;display:block;margin:0 auto">`;
+  o+=`<defs><radialGradient id="cG" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="hsl(${wH},45%,92%)"/><stop offset="60%" stop-color="hsl(${wH},35%,96%)"/><stop offset="100%" stop-color="hsl(${wH},20%,98%)" stop-opacity="0"/></radialGradient><filter id="sG"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>`;
+  o+=`<circle cx="${cx}" cy="${cy}" r="${cx-2}" fill="url(#cG)"/>`;
+  const rc=Math.max(2,Math.round(ab));for(let i=rc;i>=1;i--){const r=20+(i/rc)*(cx-40);o+=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${p[i%p.length]}" stroke-width="${.8+(ab/5)*1.2}" opacity="${.06+(ab/5)*.12}"/>`}
+  const pc=Math.max(3,Math.round(ps*2)),pr=30+(ps/5)*60;for(let i=0;i<pc;i++){const a=(Math.PI*2*i)/pc-Math.PI/2,x2=cx+Math.cos(a)*pr,y2=cy+Math.sin(a)*pr;o+=`<path d="M${cx},${cy} Q${cx+Math.cos(a+.3)*pr*.6},${cy+Math.sin(a+.3)*pr*.6} ${x2},${y2} Q${cx+Math.cos(a-.3)*pr*.6},${cy+Math.sin(a-.3)*pr*.6} ${cx},${cy}" fill="${p[i%p.length]}" opacity="${.12+(ps/5)*.18}"/>`}
+  const dc=Math.max(4,Math.round(ds*5)),cols=["#2D6A4F","#7B2D8E","#C25700","#1A5276","#8B0A1A","#4A4A4A","#D4A574","#5B8C5A","#3D5A80"],uc=cols.slice(0,Math.max(3,Math.round(ds*1.8)));
+  for(let i=0;i<dc;i++){const a=(Math.PI*2*i)/dc+.2,d2=50+(ds/5)*35+Math.sin(i*1.7)*15;o+=`<circle cx="${cx+Math.cos(a)*d2}" cy="${cy+Math.sin(a)*d2}" r="${2.5+(ds/5)*3+Math.sin(i*2.3)*1.5}" fill="${uc[i%uc.length]}" opacity="${.25+(ds/5)*.35}"/>`}
+  const cR=18+(pi/5)*22;o+=`<circle cx="${cx}" cy="${cy}" r="${cR}" fill="${p[0]}" opacity="${.15+(pi/5)*.25}" filter="url(#sG)"/><circle cx="${cx}" cy="${cy}" r="${cR*.6}" fill="${p[0]}" opacity="${.2+(pi/5)*.3}"/>`;
+  const sp=Math.max(3,Math.round(is_+1)),sr=14+(is_/5)*12;let sP='';for(let i=0;i<sp;i++){const a=(Math.PI*2*i)/sp-Math.PI/2;sP+=(i===0?'M':'L')+`${cx+Math.cos(a)*sr},${cy+Math.sin(a)*sr}`}o+=`<path d="${sP}Z" fill="none" stroke="${p[1]||'#7B2D8E'}" stroke-width="${1+(is_/5)*1.5}" opacity="${.3+(is_/5)*.3}"/>`;
+  const init=S.name?S.name.charAt(0).toUpperCase():"?";o+=`<text x="${cx}" y="${cy}" text-anchor="middle" dominant-baseline="central" font-family="'Fraunces',serif" font-size="28" font-weight="700" fill="${p[0]}" opacity=".7">${esc(init)}</text></svg>`;return o;
+}
+
+// ═══════════════ RADAR SVG ═══════════════
+function radar(sc,sz){
+  const cx=sz/2,cy=sz/2,r=sz*.38,n=DIMS.length,as=(2*Math.PI)/n,lvs=[.2,.4,.6,.8,1];
+  const pt=(i,v)=>({x:cx+r*v*Math.cos(as*i-Math.PI/2),y:cy+r*v*Math.sin(as*i-Math.PI/2)});
+  let o=`<svg viewBox="0 0 ${sz} ${sz}" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:${sz}px;display:block;margin:0 auto">`;
+  lvs.forEach((lv,li)=>{const pts=DIMS.map((_,i)=>pt(i,lv));o+=`<polygon points="${pts.map(q=>`${q.x},${q.y}`).join(' ')}" fill="none" stroke="var(--border)" stroke-width="${li===lvs.length-1?1.5:.7}" ${li<lvs.length-1?'stroke-dasharray="3,3"':''}/>`;});
+  DIMS.forEach((_,i)=>{const q=pt(i,1);o+=`<line x1="${cx}" y1="${cy}" x2="${q.x}" y2="${q.y}" stroke="var(--border)" stroke-width=".5"/>`;});
+  const dp=DIMS.map((d,i)=>pt(i,(sc[d.id]||0)/5));o+=`<polygon points="${dp.map(q=>`${q.x},${q.y}`).join(' ')}" fill="rgba(45,106,79,.18)" stroke="#2D6A4F" stroke-width="2.5" stroke-linejoin="round"/>`;
+  dp.forEach((q,i)=>{o+=`<circle cx="${q.x}" cy="${q.y}" r="5" fill="${DIMS[i].color}" stroke="#fff" stroke-width="2"/>`;});
+  DIMS.forEach((d,i)=>{const q=pt(i,1.18),anc=q.x<cx-10?"end":q.x>cx+10?"start":"middle";o+=`<text x="${q.x}" y="${q.y}" text-anchor="${anc}" dominant-baseline="central" font-size="10" font-weight="600" fill="${d.color}" font-family="'DM Sans',sans-serif">${esc(d.label)}</text>`;});
+  o+=`</svg>`;return o;
+}
+
+// ═══════════════ DOWNLOAD ═══════════════
+function download(){
+  const sc=scores(),ar=getArch(sc),dt=new Date().toLocaleDateString("en-US",{year:"numeric",month:"long",day:"numeric"}),tot=Object.keys(S.ans).length,tQ=DIMS.reduce((a,d)=>a+d.qs.length,0),pct=Math.round((tot/tQ)*100);
+  let r=`CLASSROOM MANAGEMENT REFLEXIVITY PROFILE\n${"═".repeat(50)}\nName: ${S.name||"Anonymous"}\nDate: ${dt}\nCompletion: ${pct}%\nCourse: QED52K Teaching and Managing Learners\n\nYOUR TEACHER ARCHETYPE: ${ar.name.toUpperCase()}\n${ar.desc}\nCore Traits: ${ar.traits.join(", ")}\n\nDIMENSION SCORES\n${"─".repeat(30)}\n`;
+  DIMS.forEach(d=>{const s=sc[d.id];r+=`${d.label.padEnd(30)} ${"█".repeat(Math.round(s*4))}${"░".repeat(20-Math.round(s*4))} ${s.toFixed(1)}/5.0  (${lvl(s)})\n`});
+  const sorted=[...DIMS].sort((a,b)=>sc[b.id]-sc[a.id]);
+  r+=`\nSTRONGEST: ${sorted[0].label} (${sc[sorted[0].id].toFixed(1)})\nGROWTH: ${sorted[sorted.length-1].label} (${sc[sorted[sorted.length-1].id].toFixed(1)})\n\nDETAILED RESPONSES\n${"─".repeat(30)}\n`;
+  DIMS.forEach(d=>{r+=`\n${d.icon} ${d.label.toUpperCase()}\n"${d.tagline}"\n`;d.qs.forEach(q=>{r+=`  ${S.ans[q.id]!==undefined?S.ans[q.id]:"-"}/5  ${q.text}\n`});r+=`\n  Reflection Prompt: ${d.ref}\n`});
+  r+=`\n${"═".repeat(50)}\nThis profile is a snapshot for personal reflection.\nUse it to guide your growth journey.\n`;
+  const blob=new Blob([r],{type:"text/plain"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=`reflexivity-profile-${(S.name||"anonymous").toLowerCase().replace(/\s+/g,"-")}.txt`;a.click();URL.revokeObjectURL(url);
+}
+
+// ═══════════════ RENDER ═══════════════
+function render(){
+  const sc=scores(),tA=Object.keys(S.ans).length,tQ=DIMS.reduce((a,d)=>a+d.qs.length,0),cP=Math.round((tA/tQ)*100);
+  const aD=DIMS.find(d=>d.id===S.tab),dA=aD.qs.filter(q=>S.ans[q.id]!==undefined).length,ar=getArch(sc);
+
+  let h=`<div style="padding:40px 24px 0" class="wrap">
+  <div style="margin-bottom:8px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:2px;color:var(--accent)">QED52K Personal Reflexivity Tool</div>
+  <h1 style="font-family:'Fraunces',serif;font-size:32px;font-weight:700;line-height:1.2;color:var(--text);margin-bottom:6px">Classroom Management<br>Self-Discovery</h1>
+  <p style="font-size:15px;color:var(--muted);max-width:560px;line-height:1.6;margin-bottom:24px">Explore six dimensions of classroom management through honest self-reflection. This is not a test — it's a mirror to help you understand your strengths, beliefs, and areas for growth as a beginning teacher in Singapore.</p>
+  <div style="display:flex;align-items:center;gap:12px;margin-bottom:28px;flex-wrap:wrap">
+    <input type="text" class="name-input" placeholder="Your name (optional)" value="${esc(S.name)}" oninput="up({name:this.value})">
+    <div style="font-size:12px;color:var(--muted);font-weight:500">${cP}% complete — ${tA}/${tQ} items</div>
+  </div>
+  <div class="progress-bar"><div class="progress-fill" style="width:${cP}%"></div></div>
+  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:20px">
+    <div class="view-toggle">
+      <button class="${S.view==='reflect'?'active':''}" onclick="up({view:'reflect'})">Reflect</button>
+      <button class="${S.view==='profile'?'active':''}" onclick="up({view:'profile'})">My Profile</button>
+    </div>
+    ${S.view==='profile'?`<button class="download-btn" onclick="download()" ${tA===0?'disabled':''}>↓ Download Report</button>`:''}
+  </div></div><div class="wrap" style="padding-bottom:60px">`;
+
+  if(S.view==='reflect'){
+    // Tabs
+    h+=`<div class="tabs-row">`;
+    DIMS.forEach(d=>{const ans=d.qs.filter(q=>S.ans[q.id]!==undefined).length,act=S.tab===d.id;let bdg='';if(ans>0)bdg=`<span class="badge" style="background:${act?'rgba(255,255,255,.25)':'var(--accent-light)'};color:${act?'#fff':'var(--accent)'}">${ans}/${d.qs.length}</span>`;
+    h+=`<button class="tab-btn ${act?'active':''}" onclick="up({tab:'${d.id}'})"><span style="font-size:16px">${d.icon}</span>${esc(d.label)}${bdg}</button>`;});
+    h+=`</div>`;
+
+    // Dimension content
+    h+=`<div class="fade-in">
+    <div style="padding:28px;border-radius:16px;margin-bottom:24px;background:linear-gradient(135deg,${aD.color}11,${aD.color}06);border:1px solid ${aD.color}22">
+      <div style="font-size:36px;margin-bottom:8px">${aD.icon}</div>
+      <div style="font-family:'Fraunces',serif;font-size:22px;font-weight:600;color:${aD.color};margin-bottom:4px">${esc(aD.tagline)}</div>
+      <p style="font-size:14px;color:var(--muted);line-height:1.65;max-width:620px">${esc(aD.desc)}</p>
+    </div><div style="display:grid;gap:14px">`;
+
+    aD.qs.forEach((q,qi)=>{const val=S.ans[q.id]!==undefined?S.ans[q.id]:3,pct=((val-1)/4)*100,ans=S.ans[q.id]!==undefined;
+    h+=`<div class="q-card" style="animation-delay:${qi*.06}s">
+      <div style="font-size:14px;font-weight:500;color:var(--text);margin-bottom:10px;line-height:1.5"><span style="color:${aD.color};font-weight:700;margin-right:8px;font-family:'DM Mono',monospace;font-size:12px">${String(qi+1).padStart(2,'0')}</span>${esc(q.text)}</div>
+      <div style="padding:6px 0"><div class="slider-wrap"><div class="slider-track"></div><div class="slider-fill" style="width:${pct}%"></div><input type="range" min="1" max="5" step="1" value="${val}" oninput="setAns('${q.id}',parseInt(this.value))"></div><div class="slider-anchors"><span>${q.a[0]}</span><span>${q.a[1]}</span></div></div>
+      ${ans?`<div style="text-align:right;font-size:12px;font-weight:600;color:${aD.color};margin-top:4px;font-family:'DM Mono',monospace">${val} / 5</div>`:''}
+    </div>`;});
+
+    h+=`</div>
+    <div style="margin-top:24px;padding:24px;border-radius:14px;background:var(--surface);border:1px dashed var(--border)">
+      <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:${aD.color};margin-bottom:8px">Pause &amp; Reflect</div>
+      <p style="font-size:14px;color:var(--text);line-height:1.65;font-style:italic;font-family:'Fraunces',serif">"${esc(aD.ref)}"</p>
+    </div>
+    <div style="margin-top:20px;text-align:center;font-size:13px;color:var(--muted)">${dA===aD.qs.length?'<span style="color:var(--accent);font-weight:600">✓ All items answered — explore another dimension or view your profile</span>':'<span>Move the sliders to reflect your honest self-assessment. There are no right or wrong answers.</span>'}</div></div>`;
+
+  } else {
+    // Profile
+    if(tA===0){
+      h+=`<div style="text-align:center;padding:80px 24px" class="fade-in"><div style="font-size:48px;margin-bottom:16px">◈</div><div style="font-family:'Fraunces',serif;font-size:22px;font-weight:600;margin-bottom:8px">No reflections yet</div><p style="font-size:14px;color:var(--muted)">Switch to the Reflect tab and begin exploring your dimensions.</p></div>`;
+    } else {
+      const sorted=[...DIMS].map(d=>({...d,score:sc[d.id]})).sort((a,b)=>b.score-a.score),st=sorted[0],dv=sorted[sorted.length-1];
+
+      h+=`<div class="fade-in" style="display:grid;gap:32px">`;
+
+      // Identity Portrait
+      h+=`<div class="profile-card" style="text-align:center;padding:36px 24px">
+        <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:var(--accent);margin-bottom:12px">Your Teacher Identity Portrait</div>
+        <div style="width:280px;height:280px;margin:0 auto;border-radius:50%;overflow:hidden">${portrait(sc,ar)}</div>
+        <div style="font-family:'Fraunces',serif;font-size:20px;font-weight:600;margin-top:16px;color:var(--text)">${esc(ar.name)}</div>
+        <div style="font-size:12px;color:var(--muted);margin-top:8px;line-height:1.5;max-width:340px;margin-left:auto;margin-right:auto">${esc(ar.desc)}</div>
+        <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:14px">${ar.traits.map((t,i)=>`<span class="trait-tag" style="color:${ar.pal[i%ar.pal.length]};border-color:${ar.pal[i%ar.pal.length]}30;background:${ar.pal[i%ar.pal.length]}08">${esc(t)}</span>`).join('')}</div>
+        <div style="margin-top:20px;padding:16px;border-radius:10px;background:var(--track);max-width:400px;margin-left:auto;margin-right:auto">
+          <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin-bottom:6px">How to read your portrait</div>
+          <div style="font-size:12px;color:var(--muted);line-height:1.6;text-align:left"><b>Core glow</b> = Professional Image · <b>Rings</b> = Authority Base<br><b>Petals</b> = Proactive Strategies · <b>Warmth</b> = Relationships<br><b>Mosaic dots</b> = Diverse Learners · <b>Inner shape</b> = Intervention</div>
+        </div></div>`;
+
+      // Radar
+      h+=`<div class="profile-card" style="text-align:center;padding:32px 24px">
+        <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:2px;color:var(--accent);margin-bottom:8px">${S.name?esc(S.name)+"'s":"Your"} Reflexivity Profile</div>
+        ${radar(sc,340)}</div>`;
+
+      // Insights
+      h+=`<div class="profile-card"><div style="font-family:'Fraunces',serif;font-size:20px;font-weight:600;margin-bottom:20px">Insights</div><div style="display:grid;gap:16px">
+        <div style="padding:20px;border-radius:12px;background:rgba(45,106,79,.07);border:1px solid rgba(45,106,79,.15)"><div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:#2D6A4F;margin-bottom:6px">Your Strongest Area</div><div style="font-size:18px;font-weight:600;color:var(--text)">${st.icon} ${esc(st.label)}</div><div style="font-size:13px;color:var(--muted);margin-top:4px">Average: ${st.score.toFixed(1)} / 5.0 — ${lvl(st.score)}</div></div>
+        <div style="padding:20px;border-radius:12px;background:rgba(139,10,26,.05);border:1px solid rgba(139,10,26,.12)"><div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:#8B0A1A;margin-bottom:6px">Area for Growth</div><div style="font-size:18px;font-weight:600;color:var(--text)">${dv.icon} ${esc(dv.label)}</div><div style="font-size:13px;color:var(--muted);margin-top:4px">Average: ${dv.score.toFixed(1)} / 5.0 — ${lvl(dv.score)}</div></div>
+        <div style="display:grid;gap:8px;margin-top:4px">${sorted.map(d=>`<div class="bar-row"><div class="bar-label" style="color:${d.color}">${esc(d.label)}</div><div class="bar-track"><div class="bar-fill" style="width:${(d.score/5)*100}%;background:${d.color}"></div></div><div class="bar-val">${d.score.toFixed(1)}</div></div>`).join('')}</div>
+      </div></div>`;
+
+      // Footer quote
+      h+=`<div style="padding:24px;border-radius:14px;background:rgba(45,106,79,.04);border:1px solid rgba(45,106,79,.12);text-align:center"><p style="font-size:14px;color:var(--muted);line-height:1.6;font-style:italic;font-family:'Fraunces',serif;max-width:480px;margin:0 auto">"This profile is a snapshot, not a verdict. Use it as a compass for your professional growth journey. Return to it periodically — perhaps after your practicum — to see how your self-awareness evolves."</p></div>`;
+
+      h+=`</div>`;
+    }
+  }
+  h+=`</div>`;
+  document.getElementById('app').innerHTML=h;
+}
+render();
+</script>
+</body>
+</html>
